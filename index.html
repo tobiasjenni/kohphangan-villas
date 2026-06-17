@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koh Phangan Villas — Rent Luxury Villas, Apartments & Condos</title>
+<meta name="description" content="Koh Phangan villas for rent. Budget apartments to luxury villas. Concierge, lawyer, company setup. 7 Airbnb listings. Book direct.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏝️</text></svg>">
+</head>
+<body>
+
+<nav>
+  <div class="nav-container">
+    <a href="/" class="nav-logo">Koh Phangan<span>Villas</span></a>
+    <div class="nav-links">
+      <a href="/villas/">Villas</a>
+      <a href="/concierge/">Concierge</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contact/">Contact</a>
+    </div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <p class="hero-badge">✨ Your Island Stay, Simplified</p>
+    <h1>Budget to Luxury.<br><span class="text-gradient">Everything Handled.</span></h1>
+    <p class="hero-sub">From budget apartments to premium villas — we help you find, book, and settle on Koh Phangan.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-val" data-target="3">0</span><span class="hero-stat-label">Property Tiers</span></div>
+      <div class="hero-stat"><span class="hero-stat-val" data-target="7">0</span><span class="hero-stat-label">Airbnb Listings</span></div>
+      <div class="hero-stat"><span class="hero-stat-val" data-target="10">0</span><span class="hero-stat-label">Concierge Services</span></div>
+    </div>
+    <div class="hero-ctas">
+      <a href="/villas/" class="btn btn-primary">Browse Villas</a>
+      <a href="/concierge/" class="btn btn-outline">Concierge Services</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="section-content" style="text-align:center">
+    <p class="section-label">Get In Touch</p>
+    <h2>Let's Find Your <span class="text-gradient">Perfect Stay</span></h2>
+    <p>Email us or reach out on WhatsApp — we respond within hours.</p>
+    <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:32px">
+      <a href="mailto:hello@kohphangan.villas" class="btn btn-primary">✉️ hello@kohphangan.villas</a>
+      <a href="https://wa.me/66912345678" class="btn btn-outline" target="_blank">💬 WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <p>&copy; 2026 Koh Phangan Villas. All rights reserved.</p>
+    <p class="footer-keywords">Koh Phangan Villa mieten · Anwalt Koh Phangan · Firma gründen Thailand</p>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+document.addEventListener('DOMContentLoaded', function() {
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', function() {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+  // Hamburger
+  document.querySelector('.hamburger').addEventListener('click', function() {
+    document.querySelector('.nav-links').classList.toggle('open');
+    this.classList.toggle('active');
+  });
+  // Counter
+  const counterObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target);
+        const duration = 1400;
+        const start = performance.now();
+        function update(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(eased * target);
+          if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, {threshold: 0.6});
+  document.querySelectorAll('.hero-stat-val').forEach(function(el) {
+    counterObserver.observe(el);
+  });
+});
+</script>
+</body>
+</html>
